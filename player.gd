@@ -29,10 +29,10 @@ func _physics_process(delta):
 	var just_left_ledge = was_on_floor and not is_on_floor() and velocity.y >= 0
 	if just_left_ledge:
 		coyote_jump_timer.start()
-	just_wall_jumped = false
 	var just_left_wall = was_on_wall and not is_on_wall()
-	if just_left_wall:
+	if just_left_wall and not just_wall_jumped:
 		wall_jump_timer.start()
+	just_wall_jumped = false
 	update_animations(input_axis)
 
 func apply_gravity(delta):
@@ -48,6 +48,7 @@ func handle_wall_jump():
 		velocity.x = wall_normal.x * movement_data.speed
 		velocity.y = movement_data.jump_velocity
 		just_wall_jumped = true
+		wall_jump_timer.stop()
 
 func handle_jump():
 	if is_on_floor(): air_jump = true
